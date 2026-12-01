@@ -26,7 +26,7 @@ function billLinks(box, bills) {
     ...bills.map((b) => {
       const a = document.createElement("a");
       a.href = billHref(b.state, b.billNo);
-      a.className = "border border-[#bdb8ab] px-3 py-1.5 text-sm font-semibold text-[#1a1a1a] hover:border-[#1a1a1a]";
+      a.className = "chip";
       a.textContent = b.title ? `${b.billNo} · ${b.title.slice(0, 70)}` : `${b.state === "US" ? "" : `${b.state} `}${b.billNo}`;
       return a;
     }),

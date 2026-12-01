@@ -1,0 +1,238 @@
+/* Controls: capsule buttons, segmented controls, chips, fields.
+   Press feedback: a quick dim and shrink while held, then a spring back on
+   release (static/js/lib/press.js adds .is-pressed so short taps still show). */
+
+@layer components {
+  .btn,
+  .chip,
+  .icon-btn,
+  .segmented > button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    border-radius: 9999px;
+    font-weight: 600;
+    letter-spacing: -0.016em;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    transition:
+      transform 0.45s var(--spring),
+      background-color 0.2s ease,
+      color 0.2s ease,
+      opacity 0.2s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .btn {
+    padding: 0.75rem 1.375rem;
+    font-size: 17px;
+  }
+
+  .btn-sm {
+    min-height: 36px;
+    padding: 0.4rem 1rem;
+    font-size: 15px;
+  }
+
+  .btn-lg {
+    min-height: 56px;
+    padding: 1rem 1.75rem;
+    font-size: 19px;
+  }
+
+  .btn-filled {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .btn-filled:hover {
+    background: var(--accent-hover);
+  }
+
+  .btn-gray {
+    background: var(--fill);
+    color: var(--foreground);
+  }
+  .btn-gray:hover {
+    background: var(--fill-strong);
+  }
+
+  .btn-tinted {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--link);
+  }
+  .btn-tinted:hover {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+
+  .btn-plain {
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    background: transparent;
+    color: var(--link);
+    font-weight: 500;
+  }
+  .btn-plain:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .btn-destructive {
+    background: color-mix(in srgb, var(--destructive) 12%, transparent);
+    color: var(--destructive);
+  }
+
+  /* Glass capsule for use over photos. */
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+  .btn-glass:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .btn-white {
+    background: #ffffff;
+    color: #1d1d1f;
+  }
+  .btn-white:hover {
+    background: #f5f5f7;
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: var(--fill);
+    color: var(--foreground);
+  }
+  .icon-btn:hover {
+    background: var(--fill-strong);
+  }
+
+  .chip {
+    min-height: 36px;
+    padding: 0.4rem 0.95rem;
+    background: var(--fill);
+    color: var(--foreground);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .chip:hover {
+    background: var(--fill-strong);
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* Segmented control: a gray track with a raised white thumb. */
+  .segmented {
+    display: inline-flex;
+    padding: 2px;
+    gap: 2px;
+    border-radius: 9px;
+    background: var(--fill);
+  }
+  .segmented > button {
+    min-height: 32px;
+    padding: 0.3rem 0.95rem;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--foreground);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .segmented > button[aria-pressed="true"],
+  .segmented > button[aria-selected="true"] {
+    background: var(--card);
+    font-weight: 600;
+    box-shadow:
+      0 3px 8px rgba(0, 0, 0, 0.12),
+      0 3px 1px rgba(0, 0, 0, 0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    .segmented > button[aria-pressed="true"],
+    .segmented > button[aria-selected="true"] {
+      background: #636366;
+    }
+  }
+
+  .field {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--foreground);
+    font-size: 17px;
+    outline: none;
+    border: 0;
+    box-shadow: inset 0 0 0 1px transparent;
+    transition: box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+  .field::placeholder {
+    color: var(--muted-foreground);
+  }
+  .field:focus,
+  .field[aria-expanded="true"] {
+    background: var(--card);
+    box-shadow:
+      inset 0 0 0 1px var(--accent),
+      0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  .field[aria-invalid="true"] {
+    box-shadow: inset 0 0 0 1px var(--destructive);
+  }
+
+  .link {
+    color: var(--link);
+  }
+  .link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Shared press state. */
+  .btn:active,
+  .chip:active,
+  .icon-btn:active,
+  .segmented > button:active,
+  .is-pressed {
+    transform: scale(0.96);
+    opacity: 0.82;
+    transition-duration: 0.1s;
+    transition-timing-function: var(--ease-out);
+  }
+
+  .btn:disabled,
+  .chip:disabled,
+  .icon-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .chip,
+  .icon-btn,
+  .segmented > button {
+    transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  }
+  .btn:active,
+  .chip:active,
+  .icon-btn:active,
+  .segmented > button:active,
+  .is-pressed {
+    transform: none;
+  }
+}

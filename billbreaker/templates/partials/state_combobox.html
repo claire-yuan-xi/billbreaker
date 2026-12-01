@@ -1,23 +1,23 @@
 {# Searchable jurisdiction picker with keyboard navigation (search/state-combobox.js). The list opens in place, pushing the rest of the form down, so nothing can cover it. #}
 <div data-combobox data-value="US">
-  <button type="button" data-combobox-button aria-haspopup="listbox" aria-expanded="false" class="flex w-full items-center justify-between border border-border bg-background px-4 py-4 text-left text-base transition-colors hover:border-foreground focus:border-foreground focus:outline-none">
+  <button type="button" data-combobox-button aria-haspopup="listbox" aria-expanded="false" class="field flex items-center justify-between text-left">
     <span data-combobox-label>US Federal</span>
-    <span class="text-accent">&#9662;</span>
+    <svg class="h-4 w-4 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
   </button>
-  <div data-combobox-panel class="mt-2 hidden border border-foreground bg-background">
+  <div data-combobox-panel class="mt-2 hidden overflow-hidden rounded-[14px] bg-card shadow-[0_8px_30px_rgba(0,0,0,0.14)] ring-1 ring-border">
     <div class="border-b border-border p-2">
-      <input data-combobox-filter aria-label="Filter states" placeholder="Type a state" class="w-full bg-transparent px-2 py-2 text-base outline-none placeholder:text-muted-foreground" />
+      <input data-combobox-filter aria-label="Filter states" placeholder="Type a state" class="field min-h-10 py-2" />
     </div>
     <ul data-combobox-list role="listbox" class="max-h-72 overflow-auto overscroll-contain">
       {% for code, name in STATES %}
       <li data-code="{{ code }}" data-name="{{ name }}">
-        <button type="button" role="option" class="flex w-full items-center justify-between border-b border-border/60 px-4 py-3 text-left text-base text-foreground transition-colors hover:bg-secondary data-[active=true]:bg-secondary">
-          <span class="flex items-center gap-3"><span class="w-9 text-sm font-semibold text-foreground/70">{{ code }}</span><span>{{ name }}</span></span>
-          <span data-selected-mark class="hidden text-sm font-semibold text-foreground/70">Selected</span>
+        <button type="button" role="option" class="flex w-full items-center justify-between border-b border-border/60 px-4 py-3 min-h-11 text-left text-base text-foreground transition-colors hover:bg-secondary data-[active=true]:bg-secondary">
+          <span class="flex items-center gap-3"><span class="w-9 text-sm font-semibold text-muted-foreground">{{ code }}</span><span>{{ name }}</span></span>
+          <span data-selected-mark class="hidden text-accent"><span class="sr-only">Selected</span><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
         </button>
       </li>
       {% endfor %}
-      <li data-combobox-none class="hidden px-4 py-3 text-base text-foreground/70">No matches</li>
+      <li data-combobox-none class="hidden px-4 py-3 text-base text-muted-foreground">No matches</li>
     </ul>
   </div>
 </div>

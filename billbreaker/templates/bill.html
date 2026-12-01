@@ -2,20 +2,20 @@
 {% block title %}BillBreaker | Bill breakdown{% endblock %}
 {% block description %}Read a plain-English bill summary, compare current law, and explore supporters and critics.{% endblock %}
 {% block body %}
-<main data-bill-page data-state="{{ state }}" data-number="{{ number }}" class="min-h-screen bg-[#faf8f3] text-[#1a1a1a]">
-  <header class="border-b border-[#d6d3ca]">
-    <div class="mx-auto flex max-w-3xl items-center justify-between px-6 py-6">
-      <a href="/" class="flex items-baseline gap-2 font-serif"><span class="text-2xl">Bill Breaker</span><span class="text-xs text-[#7a766c]">vol. I</span></a>
-      <a href="/" class="font-serif text-xs text-[#3a3a3a] underline-offset-4 hover:underline">&larr; Return to index</a>
+<main data-bill-page data-state="{{ state }}" data-number="{{ number }}" class="min-h-screen bg-background text-foreground">
+  <header class="material sticky top-0 z-40 shadow-[0_1px_0_var(--separator)]">
+    <div class="mx-auto flex max-w-3xl items-center justify-between px-6 py-2">
+      <a href="/" class="flex min-h-11 items-center text-[19px] font-semibold tracking-tight">Bill Breaker</a>
+      <a href="/" class="btn btn-plain -mr-3">&larr; Home</a>
     </div>
   </header>
 
-  <div class="mx-auto max-w-3xl px-6 py-16">
-    <div data-missing class="hidden border-b border-t border-[#d6d3ca] py-8">
+  <div class="mx-auto max-w-3xl px-6 py-12">
+    <div data-missing class="card hidden p-8">
       <h1 class="font-serif text-4xl leading-tight md:text-5xl">No bill found</h1>
-      <p data-missing-text class="mt-4 font-serif text-lg leading-relaxed text-[#3a3a3a]"></p>
+      <p data-missing-text class="mt-4 text-lg leading-relaxed text-foreground"></p>
       <div data-missing-others class="mt-5 flex flex-wrap gap-3 empty:hidden"></div>
-      <a href="/?search=1" class="mt-8 inline-block font-serif text-base font-semibold underline underline-offset-4">Search again</a>
+      <a href="/?search=1" class="btn btn-filled mt-8">Search again</a>
     </div>
     {% include "bill/header.html" %}
     {% include "bill/reader_strip.html" %}

@@ -1,0 +1,64 @@
+/* Surfaces: cards, the translucent bar material and grouped sections. */
+
+@layer components {
+  .card {
+    border-radius: var(--radius-2xl);
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-hover {
+    transition:
+      transform 0.5s var(--spring),
+      box-shadow 0.4s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: var(--shadow-raised);
+  }
+  .card-hover:active {
+    transform: scale(0.98);
+    transition-duration: 0.12s;
+  }
+
+  .material {
+    background: var(--material);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    min-width: 1.5rem;
+    justify-content: center;
+    border-radius: 9999px;
+    padding: 0 0.5rem;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5rem;
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-hover,
+  .card-hover:hover,
+  .card-hover:active {
+    transform: none;
+  }
+}
+
+/* The site header turns into a translucent bar once the hero has scrolled away. */
+[data-site-header][data-solid="true"] {
+  background: var(--material);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 1px 0 var(--separator);
+}
+[data-site-header][data-solid="true"] .btn-glass {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  box-shadow: none;
+}

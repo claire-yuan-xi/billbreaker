@@ -7,7 +7,7 @@ export function initReaderStrip(strip) {
   strip.querySelector("[data-reader-answers]").replaceChildren(
     ...answers.map((a) => {
       const chip = document.createElement("span");
-      chip.className = "border border-[#d6d3ca] px-2 py-0.5 text-xs";
+      chip.className = "rounded-full bg-fill px-3 py-1 text-sm";
       chip.textContent = a;
       return chip;
     }),

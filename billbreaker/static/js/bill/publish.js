@@ -26,7 +26,7 @@ export function initPublish(wrap, getShare) {
   publish.addEventListener("click", async () => {
     publish.disabled = true;
     publish.textContent = "Publishing";
-    publish.classList.remove("text-[#c4413a]");
+    publish.classList.remove("text-destructive");
     try {
       const { slug } = await postJSON("/api/share", getShare());
       const url = `${window.location.origin}/b/${slug}`;
@@ -38,7 +38,7 @@ export function initPublish(wrap, getShare) {
       copyButton.classList.remove("hidden");
     } catch (e) {
       publish.textContent = e.message || "Failed to publish";
-      publish.classList.add("text-[#c4413a]");
+      publish.classList.add("text-destructive");
       publish.disabled = false;
     }
   });

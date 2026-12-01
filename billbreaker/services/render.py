@@ -23,12 +23,12 @@ def _rows(items, heading: str, sub: str, large: bool):
 def _columns(event: str, data: dict):
     if event == "winners_losers":
         return [
-            ("Winners", "#3a7a4a", _rows(data.get("winners"), "group", "why", True), "No clear winners identified."),
-            ("Losers", "#a04438", _rows(data.get("losers"), "group", "why", True), "No clear losers identified."),
+            ("Winners", "var(--success)", _rows(data.get("winners"), "group", "why", True), "No clear winners identified."),
+            ("Losers", "var(--destructive)", _rows(data.get("losers"), "group", "why", True), "No clear losers identified."),
         ]
     return [
-        ("What supporters say", "#3a3a3a", _rows(data.get("supporters"), "point", "who", False), None),
-        ("What critics say", "#3a3a3a", _rows(data.get("critics"), "point", "who", False), None),
+        ("What supporters say", "var(--foreground)", _rows(data.get("supporters"), "point", "who", False), None),
+        ("What critics say", "var(--foreground)", _rows(data.get("critics"), "point", "who", False), None),
     ]
 
 

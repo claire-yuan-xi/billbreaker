@@ -10,7 +10,7 @@ export function renderTicker(root, items, loading) {
   live.classList.toggle("hidden", !ready);
   live.classList.toggle("flex", ready);
   if (!ready) {
-    status.textContent = loading ? "loading live headlines" : "live headlines unavailable";
+    status.textContent = loading ? "Loading live headlines" : "Live headlines unavailable";
     return;
   }
   // Two copies back to back so the marquee loops without a gap; the copy is hidden from readers.

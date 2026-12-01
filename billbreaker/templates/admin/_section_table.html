@@ -5,7 +5,7 @@
 {% set max_score = rows | map(attribute="score") | max %}
 <div>
   <table class="w-full text-left text-sm">
-    <thead class="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+    <thead class="text-[13px] text-muted-foreground">
       <tr class="border-b border-border">
         <th class="py-2 pr-4 font-normal">Sec.</th>
         <th class="py-2 pr-4 font-normal">Heading</th>
@@ -29,6 +29,6 @@
       {% endfor %}
     </tbody>
   </table>
-  {% if total %}<p class="mt-2 text-[11px] text-muted-foreground">Top {{ rows | length }} of {{ total }} sections.</p>{% endif %}
+  {% if total %}<p class="mt-2 text-sm text-muted-foreground">Top {{ rows | length }} of {{ total }} sections.</p>{% endif %}
 </div>
 {% endif %}

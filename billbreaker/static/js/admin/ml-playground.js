@@ -46,7 +46,7 @@ text.addEventListener("input", () => {
 // Shows the model's summary right away, so it stays even if personalizing fails.
 function showSummary(general) {
   const block = document.createElement("div");
-  block.innerHTML = '<div class="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">General summary</div><p class="mt-2 max-w-3xl text-sm leading-relaxed"></p>';
+  block.innerHTML = '<div class="text-[13px] text-muted-foreground">General summary</div><p class="mt-2 max-w-3xl text-sm leading-relaxed"></p>';
   $("p", block).textContent = general;
   $("[data-pg-result]", root).replaceChildren(block);
 }

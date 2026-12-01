@@ -1,11 +1,11 @@
 <div class="mt-8">
-  <p class="font-serif text-2xl leading-[1.4]">{{ data.tldr }}</p>
+  <p class="text-2xl font-semibold leading-[1.35] tracking-tight">{{ data.tldr }}</p>
   <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
     {% for label, value, sub in [("Controversy", data.controversy_score ~ "/10", data.controversy_reason), ("Dollar impact", data.dollar_impact, None), ("Timeline", data.timeline, None)] %}
-    <div class="border-t border-[#d6d3ca] pt-4">
-      <div class="text-sm font-semibold text-[#3a3a3a]">{{ label }}</div>
+    <div class="rounded-[18px] bg-secondary p-4">
+      <div class="text-[15px] font-semibold text-muted-foreground">{{ label }}</div>
       <div class="mt-2 font-serif text-xl leading-snug">{{ value }}</div>
-      {% if sub %}<div class="mt-2 font-serif text-xs leading-relaxed text-[#5a5650]">{{ sub }}</div>{% endif %}
+      {% if sub %}<div class="mt-2 font-serif text-xs leading-relaxed text-muted-foreground">{{ sub }}</div>{% endif %}
     </div>
     {% endfor %}
   </div>

@@ -5,17 +5,17 @@
 {% block og_type %}article{% endblock %}
 {% block vendor %}{% endblock %}
 {% block body %}
-<main class="min-h-screen bg-[#faf8f3] text-[#1a1a1a]">
-  <header class="border-b border-[#d6d3ca]">
+<main class="min-h-screen bg-background text-foreground">
+  <header class="border-b border-border">
     <div class="mx-auto flex max-w-3xl items-center justify-between px-6 py-6">
       <a href="/" class="font-serif text-2xl">Bill Breaker</a>
-      <span class="font-serif text-xs text-[#7a766c]">Shared analysis</span>
+      <span class="font-serif text-xs text-muted-foreground">Shared analysis</span>
     </div>
   </header>
   <article class="mx-auto max-w-3xl px-6 py-16">
-    <div class="text-[11px] uppercase tracking-[0.25em] text-[#7a766c]">{{ row.state }} &middot; {{ row.bill_no }}</div>
+    <div class="text-sm text-muted-foreground">{{ row.state }} &middot; {{ row.bill_no }}</div>
     <h1 class="mt-5 font-serif text-5xl leading-[1.05] md:text-6xl">{{ name }}</h1>
-    <div class="mt-4 flex flex-wrap gap-x-6 font-serif text-xs text-[#3a3a3a]">
+    <div class="mt-4 flex flex-wrap gap-x-6 font-serif text-xs text-foreground">
       {% if row.source_url %}
         {% if is_safe_external_url(row.source_url) %}
         <a href="{{ row.source_url }}" target="_blank" rel="noopener noreferrer nofollow" title="Opens {{ host_of(row.source_url) }} in a new tab" class="underline underline-offset-4">Open official source &#8599;</a>

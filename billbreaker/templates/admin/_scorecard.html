@@ -7,7 +7,7 @@
     <p class="mt-2 text-sm text-muted-foreground">ROUGE-1 over untrained FLAN-T5, on {{ card.evalSet }}.</p>
     <dl class="mt-6 space-y-3 text-xs">
       {% for k, v in [("Base model", card.base ~ " (" ~ card.params ~ ")"), ("Trained on", card.trainedOn), ("Personalizer", card.personalizer)] %}
-      <div><dt class="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{{ k }}</dt><dd class="mt-1">{{ v }}</dd></div>
+      <div><dt class="text-[13px] text-muted-foreground">{{ k }}</dt><dd class="mt-1">{{ v }}</dd></div>
       {% endfor %}
     </dl>
   </div>
@@ -18,7 +18,7 @@
     <div class="space-y-5">
       {% for key, label in metrics %}
       <div>
-        <div class="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{{ label }}</div>
+        <div class="text-[13px] text-muted-foreground">{{ label }}</div>
         <div class="mt-2 space-y-[2px]">
           {% for r in rouge %}
           <div class="group flex items-center gap-3" title="{{ r.name }} · {{ label }}: {{ '%.3f' % r[key] }}">
@@ -30,6 +30,6 @@
       </div>
       {% endfor %}
     </div>
-    <figcaption class="mt-4 text-[11px] text-muted-foreground">Word overlap with the official summaries; higher is better. Scale 0 to 0.5.</figcaption>
+    <figcaption class="mt-4 text-sm text-muted-foreground">Word overlap with the official summaries; higher is better. Scale 0 to 0.5.</figcaption>
   </figure>
 </div>

@@ -22,7 +22,7 @@
         <div class="font-serif text-lg font-semibold md:col-span-3">{{ s.title }}</div>
         {% for label, text in [("Fine-tuned model", s.tuned), ("Official summary", s.reference)] %}
         <div class="text-sm leading-relaxed md:col-span-4 md:last:col-span-5">
-          <div class="mb-1 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{{ label }}</div>
+          <div class="mb-1 text-[13px] text-muted-foreground">{{ label }}</div>
           {{ text }}
         </div>
         {% endfor %}
